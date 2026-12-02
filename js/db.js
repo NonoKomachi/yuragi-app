@@ -16,11 +16,16 @@ function openDb() {
   });
 }
 
-export async function addImage(blob) {
+export async function addImage(blob, meta = {}) {
   const db = await openDb();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, "readwrite");
-    tx.objectStore(STORE_NAME).add({ blob, createdAt: Date.now() });
+    tx.objectStore(STORE_NAME).add({
+      blob,
+      name: meta.name || null,
+      size: meta.size ?? blob.size,
+      createdAt: Date.now()
+    });
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });

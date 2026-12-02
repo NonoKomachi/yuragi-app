@@ -67,12 +67,13 @@
   <div class="gallery-header">
     <button class="icon-btn corner-btn" id="btn-gallery-back" aria-label="戻る">←</button>
     <h2 class="gallery-title">げんきの記録</h2>
-    <label class="icon-btn corner-btn" id="btn-gallery-add" aria-label="イラストを追加">
+    <label class="icon-btn corner-btn" id="btn-gallery-add" aria-label="フォルダからイラストを追加">
       ＋
-      <input type="file" id="gallery-file-input" accept="image/*" hidden />
+      <input type="file" id="gallery-file-input" accept="image/*" webkitdirectory multiple hidden />
     </label>
   </div>
-  <p class="gallery-empty" id="gallery-empty">元気な時に好きなイラストを保存しておくと、落ち込んだ時にここから見返せます。</p>
+  <p class="gallery-empty" id="gallery-empty">＋からイラストが入ったフォルダを選ぶと、中の画像(子フォルダ含む)をまとめて取り込みます。</p>
+  <p class="gallery-status" id="gallery-status"></p>
   <div class="gallery-grid" id="gallery-grid"></div>
 </section>
 

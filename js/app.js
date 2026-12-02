@@ -127,11 +127,36 @@ document.getElementById("btn-to-home").addEventListener("click", () => showScree
 
 document.getElementById("btn-gallery-back").addEventListener("click", () => showScreen("start"));
 
+function isImageFile(file) {
+  return file.type.startsWith("image/") || /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(file.name);
+}
+
 document.getElementById("gallery-file-input").addEventListener("change", async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  await addImage(file);
+  const files = Array.from(e.target.files).filter(isImageFile);
+  const statusEl = document.getElementById("gallery-status");
   e.target.value = "";
+
+  if (files.length === 0) {
+    statusEl.textContent = "画像ファイルが見つかりませんでした。";
+    return;
+  }
+
+  statusEl.textContent = "取り込み中…";
+
+  const existing = await getAllImages();
+  const existingKeys = new Set(existing.map((r) => `${r.name}:${r.size}`));
+
+  let addedCount = 0;
+  for (const file of files) {
+    const key = `${file.webkitRelativePath || file.name}:${file.size}`;
+    if (existingKeys.has(key)) continue;
+    await addImage(file, { name: file.webkitRelativePath || file.name, size: file.size });
+    existingKeys.add(key);
+    addedCount++;
+  }
+
+  statusEl.textContent =
+    addedCount > 0 ? `${addedCount}枚追加しました。` : "新しい画像はありませんでした(すでに追加済み)。";
   await renderGallery();
 });
 
