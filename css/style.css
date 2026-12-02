@@ -1,0 +1,364 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  background: radial-gradient(circle at 30% 15%, #2b2165 0%, #15123a 55%, #0b0920 100%);
+  color: #f3f1ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: env(safe-area-inset-top, 20px) 20px env(safe-area-inset-bottom, 20px);
+  position: relative;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: background 0.2s ease;
+}
+
+.icon-btn:hover,
+.icon-btn:active {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.corner-btn {
+  position: absolute;
+  top: 20px;
+}
+
+#btn-open-gallery,
+.gallery-header .icon-btn {
+  position: static;
+}
+
+#btn-game-back {
+  left: 20px;
+}
+
+/* ---------- 分岐画面 ---------- */
+
+#btn-open-gallery {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.start-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.app-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #ffb75e 0%, #6391ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.app-sub {
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 36px;
+}
+
+.mode-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px 20px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.mode-btn:active {
+  transform: scale(0.97);
+}
+
+.mode-btn--genki:hover {
+  background: rgba(255, 183, 94, 0.18);
+}
+
+.mode-btn--chinsei:hover {
+  background: rgba(99, 139, 255, 0.18);
+}
+
+.mode-btn__emoji {
+  font-size: 2.2rem;
+}
+
+.mode-btn__label {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.mode-btn__hint {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- ゲーム画面 ---------- */
+
+.game-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 60px;
+}
+
+.score-dots {
+  display: flex;
+  gap: 10px;
+}
+
+.score-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.score-dot--filled {
+  background: #ffe29a;
+  transform: scale(1.2);
+}
+
+.game-instruction {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+}
+
+.pulse-stage {
+  width: min(70vw, 280px);
+  height: min(70vw, 280px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+}
+
+.pulse-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35), rgba(255, 183, 94, 0.95));
+  transform: scale(0.35);
+  will-change: transform, box-shadow;
+}
+
+.game-feedback {
+  min-height: 1.4em;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.game-feedback--pop {
+  animation: feedback-pop 0.3s ease;
+}
+
+@keyframes feedback-pop {
+  from {
+    transform: scale(1.15);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- 結果画面 ---------- */
+
+.result-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+  padding: 0 12px;
+}
+
+.result-message {
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.result-image-wrap {
+  width: min(70vw, 260px);
+  max-height: 260px;
+}
+
+.result-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.action-btn {
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.action-btn--primary {
+  background: linear-gradient(90deg, #ffb75e 0%, #6391ff 100%);
+  color: #15123a;
+}
+
+.action-btn--ghost {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.action-btn--danger {
+  background: rgba(255, 90, 90, 0.18);
+  border: 1px solid rgba(255, 90, 90, 0.4);
+  color: #ffb3b3;
+}
+
+/* ---------- ギャラリー画面 ---------- */
+
+.gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.gallery-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.gallery-empty {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  margin: 40px 20px;
+  line-height: 1.6;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- ライトボックス ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 8, 25, 0.92);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  z-index: 50;
+  padding: 20px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+#lightbox-img {
+  max-width: 90vw;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+#btn-lightbox-close {
+  top: 20px;
+  right: 20px;
+}
+
+@media (min-width: 600px) {
+  .mode-choices {
+    flex-direction: row;
+  }
+}
